@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Nam Đẹp trai hehehe matlab</title>
+
+    <link rel="icon" type="image/png" sizes="512x512" href="img3/h1.png" />
+    <meta name="theme-color" content="#0f1724" />
+
+    <meta
+      name="description"
+      content="Trang tải bài MATLAB: chia phần, xem trước ảnh đề khi bấm mô tả, tải file trực tiếp."
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      :root {
+        --bg: #0f1724;
+        --bg-soft: #0b1320;
+        --text: #90c2f3;
+        --muted: #90a4b8;
+        --card: #ebeef2;
+        --accent: #2dceea;
+        --accent-2: #d0cbd8;
+        --ring: rgba(35, 239, 100, 0.08);
+        --radius: 16px;
+        --shadow: 0 10px 30px rgba(235, 96, 235, 0.449);
+      }
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        font-family: Inter, system-ui, Segoe UI, Roboto, "Helvetica Neue", Arial;
+        background: var(--bg);
+        color: var(--text);
+      }
+      body {
+        background: radial-gradient(
+            80rem 40rem at 10% 10%,
+            rgba(124, 58, 237, 0.15),
+            transparent
+          ),
+          radial-gradient(
+            90rem 50rem at 90% 30%,
+            rgba(200, 210, 215, 0.12),
+            transparent
+          ),
+          var(--bg);
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .container {
+        max-width: 1100px;
+        margin: auto;
+        padding: 24px;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        backdrop-filter: saturate(140%) blur(8px);
+        background: rgba(16, 24, 39, 0.85);
+        border-bottom: 1px solid var(--ring);
+        z-index: 10;
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      .brand {
+        font-weight: 800;
+      }
+      .spacer {
+        flex: 1;
+      }
+      button {
+        background: linear-gradient(90deg, var(--accent), var(--accent-2));
+        border: none;
+        color: rgb(144, 223, 233);
+        padding: 10px 14px;
+        border-radius: 12px;
+        cursor: pointer;
+        box-shadow: var(--shadow);
+      }
+      .ghost {
+        background: transparent;
+        border: 1px solid var(--ring);
+        box-shadow: none;
+        color: var(--text);
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 24px;
+        padding: 48px 0;
+        align-items: center;
+      }
+      @media (max-width: 840px) {
+        .hero {
+          grid-template-columns: 1fr;
+          padding: 28px 0;
+        }
+      }
+      .title {
+        font-size: 44px;
+        margin: 0 0 8px;
+      }
+      .lead {
+        color: var(--muted);
+      }
+      .panel {
+        background: var(--card);
+        border: 1px solid var(--ring);
+        padding: 20px;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+      @media (max-width: 860px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--ring);
+        padding: 18px;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        transition: transform 0.15s ease;
+      }
+      .card:hover {
+        transform: translateY(-3px);
+      }
+      .badge {
+        font-size: 18px;
+        color: rgb(28, 14, 14);
+        background: linear-gradient(90deg, var(--accent), var(--accent-2));
+        padding: 8px 8px;
+        border-radius: 999px;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      section {
+        padding: 40px 0;
+        border-top: 1px solid var(--ring);
+      }
+      footer {
+        padding: 24px 0;
+        color: var(--muted);
+      }
+      table {
+        border-collapse: collapse;
+        margin-top: 16px;
+        width: 100%;
+        background: var(--card);
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        display: none;
+      }
+      th,
+      td {
+        padding: 12px 14px;
+        text-align: left;
+        border-bottom: 1px solid var(--ring);
+      }
+      th {
+        background: linear-gradient(90deg, var(--accent), var(--accent-2));
+        color: rgb(26, 1, 1);
+        text-transform: uppercase;
+        font-size: 14px;
+      }
+      tr:hover {
+        background: rgba(80, 197, 197, 0.46);
+      }
+
+      /* Inline preview */
+      #inlinePreview {
+        margin-top: 14px;
+        border: 1px solid var(--ring);
+        border-radius: 12px;
+        overflow: hidden;
+        display: none;
+      }
+      #inlinePreview .ip-head {
+        padding: 10px 14px;
+        border-bottom: 1px solid var(--ring);
+        background: var(--card);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      #inlinePreview .ip-body {
+        background: var(--bg-soft);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      #inlinePreview img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+      }
+      .desc-preview {
+        cursor: pointer;
+      }
+      .desc-preview:focus {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+        border-radius: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div
+        class="container nav"
+        role="navigation"
+        aria-label="Thanh điều hướng"
+      >
+        <div class="brand">⚙️ Trần Văn Nam</div>
+        <nav class="spacer">
+          <a href="#du-an" class="muted">Phần 1</a> •
+          <a href="#du-an" class="muted">Phần 2</a>
+        </nav>
+        <button id="toggleTheme" class="ghost" type="button">Đổi theme</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <div>
+          <h1 class="title">Web tải MATLAB</h1>
+          <p class="lead">Hai phần — phần 1 và 2</p>
+        </div>
+        <div class="panel" style="text-align: center">
+          <h2>Phí: 50k / lượt tải</h2>
+          <p class="muted" style="margin: 0">
+            <strong></strong>chuyển đi đừng xem chùa
+          </p>
+          <img
+            src="maQr/qr1.png"
+            alt="QR Thanh toán VietQR Trần Văn Nam"
+            style="
+              width: 220px;
+              max-width: 90%;
+              margin-top: 10px;
+              border-radius: 18px;
+              box-shadow: 0 6px 500px rgba(221, 11, 11, 0.4);
+            "
+          />
+          <p style="margin-top: 6px; color: var(--muted)">
+            STK: <strong>9780626052005</strong><br />Ngân hàng:
+            <strong>MB Bank</strong>
+          </p>
+        </div>
+      </section>
+
+      <section id="du-an" aria-labelledby="download-title">
+        <h2 id="download-title">Tải đề mục</h2>
+        <div class="grid">
+          <!-- PHẦN 1 -->
+          <article class="card">
+            <div class="badge">Phần 1</div>
+            <h3>Tải 10 câu đầu</h3>
+            <p
+              class="muted desc-preview"
+              tabindex="0"
+              role="button"
+              title="Bấm để xem ảnh đề mục Phần 1"
+            >
+              Bao gồm các file từ bài 1 đến bài 10 .
+            </p>
+            <button class="ghost" onclick="toggleTable('table1', this)">
+              Hiện phần tải file MATLAB (Phần 1)
+            </button>
+            <table id="table1" role="table" aria-label="Danh sách file Phần 1">
+              <tr>
+                <th>Tên file</th>
+                <th>Mô tả</th>
+                <th>Tải</th>
+              </tr>
+              <tr>
+                <td>cau1</td>
+                <td>Mô tả</td>
+                <td><a href="img/cau1.m" download>Tải xuống</a></td>
+              </tr>
+              <tr>
+                <td>cau2</td>
+                <td>Mô tả</td>
+                <td><a href="img/cau2.m" download>Tải xuống</a></td>
+              </tr>
+              <tr>
+                <td>cau3</td>
+                <td>Mô tả</td>
+                <td><a href="img/cau3.m" download>Tải xuống</a></td>
+              </tr>
+              <tr>
+                <td>cau4</td>
+                <td>Mô tả</td>
+                <td><a href="img/cau4.m" download>Tải xuống</a></td>
+              </tr>
+              <tr>
+                <td>cau5</td>
+                <td>Mô tả</td>
+                <td><a href="img/cau5.m" download>Tải xuống</a></td>
+              </tr>
+              <tr>
+                <td>cau6</td>
+                <td>Mô tả</td>
+                <td><a href="img/cau6.m" download>Tải xuống</a></td>
+              </tr>
+              <tr>
+                <td>cau7</td>
+                <td>Mô tả</td>
+                <td><a href="img/cau7.m" download>Tải xuống</a></td>
+              </tr>
+              <tr>
+                <td>cau8</td>
+                <td>Mô tả</td>
+                <td><a href="img/cau8.m" download>Tải xuống</a></td>
+              </tr>
+              <tr>
+                <td>cau9</td>
+                <td>Mô tả</td>
+                <td><a href="img/cau9.m" download>Tải xuống</a></td>
+              </tr>
+              <tr>
+                <td>cau10</td>
+                <td>Mô tả</td>
+                <td><a href="img/cau10.m" download>Tải xuống</a></td>
+              </tr>
+            </table>
+          </article>
+
+          <!-- PHẦN 2 -->
+          <article class="card">
+            <div class="badge">Phần 2</div>
+            <h3>Tải 5 câu còn lại</h3>
+            <p
+              class="muted desc-preview"
+              tabindex="0"
+              role="button"
+              title="Bấm để xem ảnh đề mục Phần 2"
+            >
+              Bao gồm các file từ bài 11 đến bài 15 .
+            </p>
+            <button class="ghost" onclick="toggleTable('table2', this)">
+              Hiện phần tải file MATLAB (Phần 2)
+            </button>
+            <table id="table2" role="table" aria-label="Danh sách file Phần 2">
+              <tr>
+                <th>Tên file</th>
+                <th>Mô tả</th>
+                <th>Tải</th>
+              </tr>
+              <tr>
+                <td>cau11</td>
+                <td>Mô tả</td>
+                <td><a href="img1/cau1.7z" download>Tải xuống</a></td>
+              </tr>
+              <tr>
+                <td>cau12</td>
+                <td>Mô tả</td>
+                <td><a href="img1/cau2.7z" download>Tải xuống</a></td>
+              </tr>
+              <tr>
+                <td>cau13</td>
+                <td>Mô tả</td>
+                <td><a href="img1/cau3.7z" download>Tải xuống</a></td>
+              </tr>
+              <tr>
+                <td>cau14</td>
+                <td>Mô tả</td>
+                <td><a href="img1/cau4.7z" download>Tải xuống</a></td>
+              </tr>
+              <tr>
+                <td>cau15</td>
+                <td>Mô tả</td>
+                <td><a href="img1/tonghop.7z" download>Tải xuống</a></td>
+              </tr>
+            </table>
+          </article>
+        </div>
+      </section>
+
+      <!-- MẸO + KHUNG HIỆN ẢNH -->
+      <section id="meo" class="panel" aria-labelledby="tip-title">
+        <h2 id="tip-title" style="margin-top: 0">
+          Mẹo: xem ảnh đề trước khi tải
+        </h2>
+        <p class="muted" style="margin: 6px 0 0">
+          Bấm vào <em>mô tả</em> của mỗi phần để xem ảnh từng câu:
+          <code>img2/a{n}.png|jpg</code>.
+        </p>
+        <div id="inlinePreview" aria-live="polite">
+          <div class="ip-head">
+            <span aria-hidden="true">🖼️</span
+            ><strong id="ipTitle">Ảnh xem trước</strong>
+          </div>
+          <div class="ip-body"><img id="ipImg" alt="Ảnh mô tả đề" /></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        © <span id="year"></span> ❤️❤️❤️❤️❤️❤️❤️ Trần Văn Nam ❤️❤️❤️❤️❤️❤️❤️
+      </div>
+    </footer>
+
+    <script>
+      // Hiển thị ngày/tháng/năm ở footer
+      const today = new Date();
+      const day = String(today.getDate()).padStart(2, "0");
+      const month = String(today.getMonth() + 1).padStart(2, "0");
+      const year = today.getFullYear();
+      document.getElementById("year").textContent = `${day}/${month}/${year}`;
+
+      // Đổi theme
+      const THEME_KEY = "theme";
+      const applyTheme = (mode) => {
+        if (mode === "light") {
+          document.documentElement.style.setProperty("--bg", "#f7fafc");
+          document.documentElement.style.setProperty("--bg-soft", "#eef2f7");
+          document.documentElement.style.setProperty("--text", "#0f1724");
+          document.documentElement.style.setProperty("--muted", "#4b5563");
+          document.documentElement.style.setProperty("--card", "#fff");
+          document.documentElement.style.setProperty(
+            "--ring",
+            "rgba(0,0,0,.06)"
+          );
+        } else {
+          document.documentElement.style.setProperty("--bg", "#0f1724");
+          document.documentElement.style.setProperty("--bg-soft", "#0b1320");
+          document.documentElement.style.setProperty("--text", "#e5eef7");
+          document.documentElement.style.setProperty("--muted", "#90a4b8");
+          document.documentElement.style.setProperty("--card", "#101827");
+          document.documentElement.style.setProperty(
+            "--ring",
+            "rgba(255,255,255,.08)"
+          );
+        }
+        localStorage.setItem(THEME_KEY, mode);
+      };
+      const initTheme = () => {
+        const s = localStorage.getItem(THEME_KEY);
+        applyTheme(s || "dark");
+      };
+      document.getElementById("toggleTheme").addEventListener("click", () => {
+        const c = localStorage.getItem(THEME_KEY) || "dark";
+        applyTheme(c === "dark" ? "light" : "dark");
+      });
+      initTheme();
+
+      // Toggle hiển/ẩn bảng (lấy nhãn "Phần X" từ .badge cho chắc)
+      function toggleTable(id, btn) {
+        const table = document.getElementById(id);
+        const showing = table.style.display === "table";
+        table.style.display = showing ? "none" : "table";
+        const part =
+          btn.closest("article")?.querySelector(".badge")?.textContent.trim() ||
+          "";
+        btn.textContent =
+          (showing ? "Hiện" : "Ẩn") + " phần tải file MATLAB (" + part + ")";
+      }
+
+      // ===== Inline preview: mô tả từng câu -> img2/a{n}.png|jpg =====
+      (function () {
+        const box = document.getElementById("inlinePreview");
+        const img = document.getElementById("ipImg");
+        const title = document.getElementById("ipTitle");
+
+        function setImgWithFallback(png, jpg) {
+          img.onerror = null;
+          if (!png && !jpg) {
+            img.removeAttribute("src");
+            img.alt = "Chưa có ảnh mô tả";
+            return;
+          }
+          img.src = png || jpg;
+          if (png && jpg) {
+            img.onerror = () => {
+              img.onerror = null;
+              img.src = jpg;
+            };
+          } else {
+            img.onerror = () => {
+              img.removeAttribute("src");
+              img.alt = "Chưa có ảnh mô tả";
+            };
+          }
+        }
+
+        function partLabelFrom(el) {
+          return (
+            el
+              .closest("article")
+              ?.querySelector(".badge")
+              ?.textContent?.trim() || ""
+          );
+        }
+
+        // Preview theo mô tả phần: phan1/phan2
+        function previewForPartDesc(el) {
+          const partText = partLabelFrom(el);
+          const isPart1 = partText.includes("1");
+          const base = isPart1 ? "img/phan1" : "img1/phan2";
+          title.textContent = "Ảnh đề mục " + partText;
+          box.style.display = "block";
+          img.alt = "Ảnh mô tả đề";
+          setImgWithFallback(`${base}.png`, `${base}.jpg`);
+          box.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+
+        // Preview từng hàng: "cau{n}" -> img2/a{n}.png|jpg
+        function previewRow(rowEl) {
+          if (rowEl.querySelector("th")) return;
+          const tds = Array.from(rowEl.children);
+          if (tds.length < 2) return;
+          const name = tds[0].textContent.trim(); // "cau1"
+          const m = name.match(/(\d+)/);
+          if (!m) return;
+          const n = m[1];
+          const base = `img2/a${n}`;
+          title.textContent = `Ảnh xem trước ${partLabelFrom(
+            rowEl
+          )} – câu ${n}`;
+          box.style.display = "block";
+          img.alt = `Ảnh mô tả đề câu ${n}`;
+          setImgWithFallback(`${base}.png`, `${base}.jpg`);
+        }
+
+        // Click mô tả phần
+        document.addEventListener("click", (e) => {
+          const el = e.target.closest(".desc-preview");
+          if (el) {
+            e.preventDefault();
+            previewForPartDesc(el);
+          }
+        });
+
+        // Click cột "Mô tả" (cột 2)
+        document.addEventListener("click", (e) => {
+          const td = e.target.closest("td");
+          if (!td) return;
+          const row = td.parentElement;
+          const table = row?.closest('table[id^="table"]');
+          if (!table) return;
+          const colIndex = Array.from(row.children).indexOf(td);
+          if (colIndex !== 1) return;
+          e.preventDefault();
+          previewRow(row);
+          box.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+
+        // Bàn phím cho ô "Mô tả"
+        document.addEventListener("keydown", (e) => {
+          const td = e.target.closest("td");
+          if (!td) return;
+          const row = td.parentElement;
+          const table = row?.closest('table[id^="table"]');
+          if (!table) return;
+          const colIndex = Array.from(row.children).indexOf(td);
+          if (colIndex !== 1) return;
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            previewRow(row);
+          }
+        });
+
+        // Gắn tabindex + ARIA cho cột "Mô tả"
+        document.querySelectorAll('table[id^="table"] tr').forEach((tr) => {
+          const tds = tr.querySelectorAll("td");
+          if (tds.length >= 2) {
+            const descCell = tds[1];
+            descCell.setAttribute("tabindex", "0");
+            descCell.setAttribute("role", "button");
+            descCell.setAttribute("aria-label", "Xem ảnh đề của câu này");
+            descCell.style.cursor = "pointer";
+            descCell.title = "Bấm để xem ảnh đề của câu này";
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
